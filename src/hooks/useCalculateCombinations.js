@@ -1,8 +1,15 @@
 import { useSelector, useDispatch } from "react-redux";
-import { setFactorial } from "../redux/store/global.slice";
+import {
+  setFactorial,
+  setCombinationsCache,
+} from "../redux/store/global.slice";
 
 export const useCalculateCombinations = () => {
   const cache = useSelector((state) => state.globalSlice.factorialCache);
+  const combinationsCache = useSelector(
+    (state) => state.globalSlice.combinationsCache,
+  );
+
   const systemType = useSelector((state) => state.globalSlice.systemType);
 
   const dispatch = useDispatch();
@@ -22,10 +29,21 @@ export const useCalculateCombinations = () => {
   };
 
   const combinationsCount = (n, k) => {
-    const numberN=Number(n)
-    const numberK=Number(k)
+    const numberN = Number(n);
+    const numberK = Number(k);
     if (numberK > numberN) return 0;
-    return factorial(numberN) / (factorial(numberK) * factorial(numberN - numberK));
+
+    const combKey = `${n}/${k}`;
+    if (combinationsCache[combKey]) {
+      console.log("count from cache");
+      return combinationsCache[combKey];
+    }
+
+    const combCount =
+      factorial(numberN) / (factorial(numberK) * factorial(numberN - numberK));
+
+    dispatch(setCombinationsCache({ key: combKey, value: combCount }));
+    return combCount;
   };
 
   const generateCombinations = (indexArr, size) => {

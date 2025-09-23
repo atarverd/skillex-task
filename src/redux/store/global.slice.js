@@ -8,6 +8,7 @@ const globalSlice = createSlice({
     factorialCache: {},
     totalStake: 100,
     combinationsCount: 0,
+    combinationsCache: {},
   },
   reducers: {
     setSystemType: (state, action) => {
@@ -26,6 +27,10 @@ const globalSlice = createSlice({
     setCombinationsCount: (state, action) => {
       state.combinationsCount = action.payload;
     },
+    setCombinationsCache: (state, action) => {
+      const { key, value } = action.payload;
+      state.combinationsCache[key] = value;
+    },
   },
 });
 
@@ -35,5 +40,6 @@ export const {
   setFactorial,
   setTotalStake,
   setCombinationsCount,
+  setCombinationsCache,
 } = globalSlice.actions;
 export default globalSlice.reducer;
